@@ -1,0 +1,33 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Edit
+{% endblock %}
+
+{% block main %}
+    <h1>Edit transaction</h1>
+    <form action="/edit/{{ row.id }}" method="post">
+        <label for="kind">Type</label>
+        <select id="kind" name="kind">
+            <option value="expense" {% if row.kind == 'expense' %}selected{% endif %}>Expense</option>
+            <option value="income" {% if row.kind == 'income' %}selected{% endif %}>Income</option>
+        </select>
+        <label for="amount">Amount (Naira)</label>
+        <input autofocus id="amount" name="amount" placeholder="Amount" type="number" min="0.01" step="0.01" value="{{ row.amount }}">
+        <label for="category">Category</label>
+        <select id="category" name="category">
+            {% for c in expense_categories + income_categories %}
+                <option value="{{ c }}" {% if row.category == c %}selected{% endif %}>{{ c }}</option>
+            {% endfor %}
+        </select>
+        <label for="date">Date</label>
+        <input id="date" name="date" type="date" value="{{ row.date }}">
+        <label for="note">Note</label>
+        <input id="note" name="note" placeholder="What was this for?" type="text" value="{{ row.note }}">
+        <button type="submit">Save changes</button>
+    </form>
+    <form action="/delete/{{ row.id }}" method="post" onsubmit="return confirm('Delete this transaction?');">
+        <button type="submit">Delete this transaction</button>
+    </form>
+    <p><a href="/transactions">Back to transactions</a></p>
+{% endblock %}

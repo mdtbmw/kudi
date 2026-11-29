@@ -1,0 +1,46 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Add
+{% endblock %}
+
+{% block main %}
+    <h1>Add a transaction</h1>
+    <form action="/add" method="post">
+        <label for="kind">Type</label>
+        <select id="kind" name="kind">
+            <option value="expense" selected>Expense</option>
+            <option value="income">Income</option>
+        </select>
+        <label for="amount">Amount (Naira)</label>
+        <input autofocus id="amount" name="amount" placeholder="Amount" type="number" min="0.01" step="0.01">
+        <label for="category">Category</label>
+        <select id="category" name="category">
+            {% for c in expense_categories %}
+                <option value="{{ c }}">{{ c }}</option>
+            {% endfor %}
+        </select>
+        <label for="date">Date</label>
+        <input id="date" name="date" type="date" value="{{ today }}">
+        <label for="note">Note</label>
+        <input id="note" name="note" placeholder="What was this for?" type="text">
+        <button type="submit">Save</button>
+    </form>
+    <script>
+        // I change the category list when the type changes, so income and expenses stay separate.
+        const expenseCategories = {{ expense_categories | tojson }};
+        const incomeCategories = {{ income_categories | tojson }};
+        const kindSelect = document.querySelector('#kind');
+        const categorySelect = document.querySelector('#category');
+        kindSelect.addEventListener('change', function() {
+            const list = kindSelect.value === 'income' ? incomeCategories : expenseCategories;
+            categorySelect.innerHTML = '';
+            for (const name of list) {
+                const option = document.createElement('option');
+                option.value = name;
+                option.textContent = name;
+                categorySelect.appendChild(option);
+            }
+        });
+    </script>
+{% endblock %}

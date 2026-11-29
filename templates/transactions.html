@@ -1,0 +1,57 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Transactions
+{% endblock %}
+
+{% block main %}
+    <h1>Transactions</h1>
+    <form action="/transactions" method="get">
+        <label for="q">Search</label>
+        <input id="q" name="q" placeholder="Search notes and categories" type="text" value="{{ q }}">
+        <label for="kind">Type</label>
+        <select id="kind" name="kind">
+            <option value="">All</option>
+            <option value="income" {% if kind == 'income' %}selected{% endif %}>Income</option>
+            <option value="expense" {% if kind == 'expense' %}selected{% endif %}>Expense</option>
+        </select>
+        <label for="category">Category</label>
+        <select id="category" name="category">
+            <option value="">All</option>
+            {% for c in categories %}
+                <option value="{{ c }}" {% if category == c %}selected{% endif %}>{{ c }}</option>
+            {% endfor %}
+        </select>
+        <label for="month">Month</label>
+        <input id="month" name="month" type="month" value="{{ month }}">
+        <button type="submit">Filter</button>
+        <a class="btn btn-plain" href="/transactions">Clear</a>
+    </form>
+    <p><a href="/add">Add a transaction</a> | <a href="/export">Export as CSV</a></p>
+    {% if rows %}
+        <table>
+            <thead>
+                <tr><th>Date</th><th>Type</th><th>Category</th><th>Amount</th><th>Note</th><th></th></tr>
+            </thead>
+            <tbody>
+                {% for row in rows %}
+                    <tr>
+                        <td>{{ row.date }}</td>
+                        <td>{{ row.kind }}</td>
+                        <td>{{ row.category }}</td>
+                        <td>{{ row.amount | naira }}</td>
+                        <td>{{ row.note }}</td>
+                        <td>
+                            <a href="/edit/{{ row.id }}">Edit</a>
+                            <form class="inline-form" action="/delete/{{ row.id }}" method="post" onsubmit="return confirm('Delete this transaction?');">
+                                <button type="submit">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p class="muted">No transactions match. Try clearing the filters.</p>
+    {% endif %}
+{% endblock %}

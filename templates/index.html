@@ -1,0 +1,112 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Dashboard
+{% endblock %}
+
+{% block main %}
+    <h1>Your money</h1>
+    <div class="totals">
+        <div>
+            <div class="label">Balance</div>
+            <div class="figure">{{ balance | naira }}</div>
+        </div>
+        <div>
+            <div class="label">Income in {{ month }}</div>
+            <div class="figure">{{ month_income | naira }}</div>
+        </div>
+        <div>
+            <div class="label">Spent in {{ month }}</div>
+            <div class="figure">{{ month_expenses | naira }}</div>
+        </div>
+    </div>
+    <section class="panel">
+        <h2>Last six months</h2>
+        <p class="muted">Yellow is income. Black is spending.</p>
+        <div class="chart" id="chart"></div>
+        <div class="chart-labels" id="chart-labels"></div>
+        <p class="legend"><span class="swatch-income"></span> Income &nbsp; <span class="swatch-expense"></span> Spending</p>
+    </section>
+    <section class="panel">
+        <h2>Budgets this month</h2>
+        {% if budgets %}
+            <ul>
+                {% for budget in budgets %}
+                    <li>
+                        {{ budget.category }}: spent {{ budget.spent | naira }} of {{ budget.amount | naira }}
+                        {% if budget.over %}
+                            <span class="warning">Over budget</span>
+                        {% endif %}
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p class="muted">No budgets yet. <a href="/budgets">Set a budget</a>.</p>
+        {% endif %}
+    </section>
+    <section class="panel">
+        <h2>Savings goals</h2>
+        {% if goals %}
+            {% for goal in goals %}
+                <p><strong>{{ goal.name }}</strong>: {{ goal.saved | naira }} of {{ goal.target | naira }} ({{ goal.percent }}%)</p>
+                <div class="progress"><div class="fill" style="width: {{ goal.percent }}%"></div></div>
+            {% endfor %}
+        {% else %}
+            <p class="muted">No goals yet. <a href="/goals">Set a goal</a>.</p>
+        {% endif %}
+    </section>
+    <section class="panel">
+        <h2>Recent transactions</h2>
+        {% if recent %}
+            <table>
+                <thead>
+                    <tr><th>Date</th><th>Type</th><th>Category</th><th>Amount</th><th>Note</th></tr>
+                </thead>
+                <tbody>
+                    {% for row in recent %}
+                        <tr>
+                            <td>{{ row.date }}</td>
+                            <td>{{ row.kind }}</td>
+                            <td>{{ row.category }}</td>
+                            <td>{{ row.amount | naira }}</td>
+                            <td>{{ row.note }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p class="muted">Nothing yet. <a href="/add">Add your first transaction</a>.</p>
+        {% endif %}
+        <p><a href="/transactions">See all transactions</a></p>
+    </section>
+    <script>
+        // I draw the chart with plain JavaScript and CSS, no chart library.
+        const chartData = {{ chart | tojson }};
+        const chartBox = document.querySelector('#chart');
+        const labelBox = document.querySelector('#chart-labels');
+        let biggest = 0;
+        for (const month of chartData) {
+            if (month.income > biggest) biggest = month.income;
+            if (month.expenses > biggest) biggest = month.expenses;
+        }
+        if (biggest === 0) biggest = 1;
+        for (const month of chartData) {
+            const group = document.createElement('div');
+            group.className = 'month';
+            const incomeBar = document.createElement('div');
+            incomeBar.className = 'bar income';
+            incomeBar.style.height = (month.income / biggest * 100) + '%';
+            incomeBar.title = 'Income: ' + month.income;
+            const expenseBar = document.createElement('div');
+            expenseBar.className = 'bar expense';
+            expenseBar.style.height = (month.expenses / biggest * 100) + '%';
+            expenseBar.title = 'Spending: ' + month.expenses;
+            group.appendChild(incomeBar);
+            group.appendChild(expenseBar);
+            chartBox.appendChild(group);
+            const label = document.createElement('span');
+            label.textContent = month.label;
+            labelBox.appendChild(label);
+        }
+    </script>
+{% endblock %}

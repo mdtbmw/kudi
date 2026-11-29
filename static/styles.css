@@ -1,0 +1,249 @@
+/* I keep the look plain: white, near black ink, and yellow as the only accent. */
+
+body {
+    background-color: #ffffff;
+    color: #141414;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    margin: 0;
+}
+
+a {
+    color: #141414;
+}
+
+.topbar {
+    border-bottom: 2px solid #f7c600;
+    padding: 12px 20px;
+}
+
+.topbar .brand {
+    font-size: 24px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.topbar .brand span {
+    background-color: #f7c600;
+    padding: 2px 8px;
+}
+
+.topbar nav {
+    margin-top: 8px;
+}
+
+.topbar nav a {
+    margin-right: 16px;
+    text-decoration: none;
+}
+
+.topbar nav a:hover {
+    text-decoration: underline;
+}
+
+main {
+    margin: 0 auto;
+    max-width: 880px;
+    padding: 20px;
+}
+
+h1 {
+    font-size: 28px;
+    margin: 8px 0 16px 0;
+}
+
+h2 {
+    font-size: 20px;
+    margin: 32px 0 8px 0;
+}
+
+p {
+    margin: 8px 0;
+}
+
+.muted {
+    color: #555555;
+}
+
+.totals {
+    border-bottom: 1px solid #dddddd;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px;
+    padding-bottom: 16px;
+}
+
+.totals .figure {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.totals .label {
+    color: #555555;
+    font-size: 14px;
+}
+
+.panel {
+    border-top: 1px solid #dddddd;
+    padding: 8px 0 16px 0;
+}
+
+table {
+    border-collapse: collapse;
+    margin: 12px 0;
+    width: 100%;
+}
+
+th, td {
+    border-bottom: 1px solid #dddddd;
+    padding: 8px 4px;
+    text-align: left;
+}
+
+th {
+    font-size: 14px;
+}
+
+form {
+    margin: 16px 0;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin: 12px 0 4px 0;
+}
+
+input, select {
+    border: 1px solid #999999;
+    border-radius: 4px;
+    font-size: 16px;
+    padding: 8px;
+    width: 100%;
+}
+
+button, .btn {
+    background-color: #f7c600;
+    border: 1px solid #f7c600;
+    border-radius: 4px;
+    color: #141414;
+    cursor: pointer;
+    display: inline-block;
+    font-size: 16px;
+    margin: 8px 8px 8px 0;
+    padding: 8px 16px;
+    text-decoration: none;
+}
+
+button:hover, .btn:hover {
+    background-color: #e6b800;
+}
+
+.btn-plain {
+    background-color: #ffffff;
+    border: 1px solid #999999;
+}
+
+.warning {
+    background-color: #f7c600;
+    border-radius: 4px;
+    font-weight: bold;
+    padding: 8px 12px;
+}
+
+.flash {
+    background-color: #fff7cc;
+    border: 1px solid #f7c600;
+    border-radius: 4px;
+    padding: 8px 12px;
+}
+
+.chart {
+    align-items: flex-end;
+    display: flex;
+    gap: 24px;
+    height: 180px;
+    margin-top: 16px;
+}
+
+.chart .month {
+    align-items: flex-end;
+    display: flex;
+    flex: 1;
+    gap: 4px;
+    height: 100%;
+}
+
+.chart .bar {
+    flex: 1;
+}
+
+.chart .bar.income {
+    background-color: #f7c600;
+}
+
+.chart .bar.expense {
+    background-color: #141414;
+}
+
+.chart-labels {
+    display: flex;
+    gap: 24px;
+    margin-top: 8px;
+}
+
+.chart-labels span {
+    flex: 1;
+    font-size: 14px;
+    text-align: center;
+}
+
+.legend {
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+.legend .swatch-income {
+    background-color: #f7c600;
+    display: inline-block;
+    height: 12px;
+    width: 12px;
+}
+
+.legend .swatch-expense {
+    background-color: #141414;
+    display: inline-block;
+    height: 12px;
+    width: 12px;
+}
+
+.progress {
+    background-color: #eeeeee;
+    border-radius: 4px;
+    height: 16px;
+    overflow: hidden;
+}
+
+.progress .fill {
+    background-color: #f7c600;
+    height: 100%;
+}
+
+.inline-form {
+    display: inline;
+    margin: 0;
+}
+
+.inline-form button {
+    margin: 0 0 0 8px;
+    padding: 4px 8px;
+}
+
+footer {
+    border-top: 1px solid #dddddd;
+    color: #555555;
+    font-size: 14px;
+    margin-top: 40px;
+    padding: 16px 20px;
+}

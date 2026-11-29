@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link href="/static/styles.css" rel="stylesheet">
+        <title>Kudi: {% block title %}{% endblock %}</title>
+    </head>
+    <body>
+        <header class="topbar">
+            <a class="brand" href="/"><span>Kudi</span></a>
+            <nav>
+                {% if session.get("user_id") %}
+                    <a href="/">Dashboard</a>
+                    <a href="/transactions">Transactions</a>
+                    <a href="/add">Add</a>
+                    <a href="/budgets">Budgets</a>
+                    <a href="/goals">Goals</a>
+                    <a href="/export">Export CSV</a>
+                    <a href="/logout">Log out</a>
+                {% else %}
+                    <a href="/register">Register</a>
+                    <a href="/login">Log in</a>
+                {% endif %}
+            </nav>
+        </header>
+        <main>
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    {% for message in messages %}
+                        <p class="flash">{{ message }}</p>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+            {% block main %}{% endblock %}
+        </main>
+        <footer>
+            <p>Kudi. A simple money tracker. All money is in Naira.</p>
+        </footer>
+    </body>
+</html>
