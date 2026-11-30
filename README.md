@@ -1,6 +1,6 @@
 # Kudi
 
-Video Demo URL: TODO
+Video Demo URL: https://www.youtube.com/watch?v=v64yD-Xkq_w
 
 ## What it is
 
