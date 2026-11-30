@@ -20,6 +20,10 @@ INCOME_CATEGORIES = ["Salary", "Gift", "Freelance", "Other"]
 # Configure application
 app = Flask(__name__)
 
+# I read my secret key from the environment on Render and I only use this
+# plain local value when I run the app on my own machine.
+app.secret_key = os.environ.get("SECRET_KEY", "kudi-local-dev-only")
+
 # Custom filter
 app.jinja_env.filters["naira"] = naira
 
